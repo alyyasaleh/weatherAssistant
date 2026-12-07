@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e61">
+  <title>Skyline · 5-Day Weather</title>
+  <!-- Ionic Web Components: no Angular, React or Vue required. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8/css/ionic.bundle.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8/dist/ionic/ionic.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core@8/dist/ionic/ionic.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<ion-app>
+  <ion-header class="ion-no-border">
+    <ion-toolbar><ion-title>☀ Skyline <span class="brand-note">WEATHER</span></ion-title></ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <main>
+      <header class="intro"><p class="eyebrow">A LITTLE CLARITY FOR YOUR DAY</p>
+        <h1>A clearer view.<br><span>Five days ahead.</span></h1><p>Current weather, daily outlooks and your chance of rain.</p>
+      </header>
+      <ion-card class="search-card"><ion-card-content>
+        <form id="search-form">
+          <ion-input id="city" label="City or location" label-placement="stacked"
+            placeholder="Try Jitra, Kuala Lumpur or Penang" value="Jitra,MY"
+            autocomplete="off" enterkeyhint="search" maxlength="120"></ion-input>
+          <ion-button id="search-button" type="button">Check weather <span aria-hidden="true"> ↗</span></ion-button>
+        </form>
+        <p class="hint">Tip: add a country code for clarity, e.g. Jitra,MY.</p>
+      </ion-card-content></ion-card>
+      <div id="welcome" class="welcome"><strong>Your next five days, in one place.</strong><p>Search a city to check the weather and plan around the rain.</p></div>
+      <div id="loading" role="status" hidden><ion-spinner name="crescent"></ion-spinner> Checking the skies…</div>
+      <div id="error" role="alert" hidden></div>
+      <section id="weather" aria-label="Current weather" hidden>
+        <ion-card class="hero"><ion-card-content>
+          <div class="hero-top"><div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="location"></h2></div><span id="country" class="pill"></span></div>
+          <p id="updated" class="updated"></p>
+          <div class="temperature-row"><p id="temperature" class="temperature"></p><img id="weather-icon" width="120" height="120" alt="" hidden></div>
+          <h3 id="condition"></h3><p id="description"></p>
+          <div class="hero-bottom"><span>Feels like <strong id="feels"></strong></span><span>Min <strong id="minimum"></strong> · Max <strong id="maximum"></strong></span></div>
+        </ion-card-content></ion-card>
+        <div class="section-title"><h2>The details</h2><span>Right now</span></div>
+        <div id="details" class="details-grid"></div>
+        <ion-card class="sun-card"><ion-card-content>
+          <div><span class="sun-symbol" aria-hidden="true">☀ ↑</span><p>Sunrise</p><strong id="sunrise"></strong></div>
+          <div><span class="sun-symbol" aria-hidden="true">☀ ↓</span><p>Sunset</p><strong id="sunset"></strong></div>
+          <p class="time-note">Times are local to the selected location.</p>
+        </ion-card-content></ion-card>
+        <p class="hint">Min/max reflect current observed temperatures in the area, not a daily forecast.</p>
+      </section>
+      <section id="forecast" aria-label="Five-day forecast" hidden>
+        <div class="section-title"><h2 id="forecast-heading">Your 5-day outlook</h2><span>Local dates</span></div>
+        <div id="forecast-days" class="forecast-days"></div>
+        <p id="forecast-note" class="hint"></p>
+        <ion-card class="rain-card"><ion-card-content>
+          <div class="chart-heading"><div><p class="eyebrow">PLAN AROUND THE RAIN</p><h2>Chance of rain</h2></div><span class="rain-badge">%</span></div>
+          <p class="hint">Highest 3-hour precipitation chance for each date. This is not the probability of rain over the whole day.</p>
+          <div id="chart-error" role="status" hidden></div>
+          <div id="chart-container" class="chart-container"><canvas id="rain-chart" role="img" aria-label="Highest forecast precipitation chance by date"></canvas></div>
+          <p class="hint">The percentages also appear on the daily cards. Precipitation can include snow in colder locations.</p>
+        </ion-card-content></ion-card>
+      </section>
+      <footer>Weather data by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeather</a> · Made for your everyday</footer>
+    </main>
+  </ion-content>
+</ion-app>
+</body>
+</html>
