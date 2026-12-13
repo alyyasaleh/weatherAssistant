@@ -1,6 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
+<head><!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Assistant</title>
+
+  <!-- Ionic (from the lecturer's notes, pinned to version 9) -->
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@ionic/core@9/dist/ionic/ionic.esm.js"></script>
+  <script nomodule
+    src="https://cdn.jsdelivr.net/npm/@ionic/core@9/dist/ionic/ionic.js"></script>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@ionic/core@9/css/ionic.bundle.css">
+
+  <!-- Ionicons (icons used in the tab bar) -->
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/ionicons@7/dist/ionicons/ionicons.esm.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<ion-app>
+  <ion-tabs>
+
+    <!-- TAB 1: Current weather -->
+    <ion-tab tab="weather">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Weather</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Search a place</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-input id="cityInput" label="Town or city"
+              label-placement="stacked" placeholder="e.g. Jitra"
+              enterkeyhint="search"></ion-input>
+            <ion-button id="searchBtn" expand="block" class="ion-margin-top">
+              Search
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Loading and error feedback -->
+        <div id="loading" class="status" hidden>
+          <ion-spinner name="crescent"></ion-spinner>
+          <span>Getting the weather...</span>
+        </div>
+        <div id="errorBox" class="status error" role="alert" hidden></div>
+
+        <!-- Stage 4 test output: the actual location returned by the API -->
+        <ion-card id="locationCard" hidden>
+          <ion-card-header>
+            <ion-card-subtitle>Location returned by OpenWeatherMap</ion-card-subtitle>
+            <ion-card-title id="locationName"></ion-card-title>
+          </ion-card-header>
+          <ion-card-content id="locationInfo"></ion-card-content>
+        </ion-card>
+
+      </ion-content>
+    </ion-tab>
+
+    <!-- TAB 2: Forecast (built in Stage 6) -->
+    <ion-tab tab="forecast">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>5-Day Forecast</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>Search for a city on the Weather tab first.</p>
+      </ion-content>
+    </ion-tab>
+
+    <!-- TAB 3: AI assistant (built in Stage 7) -->
+    <ion-tab tab="assistant">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>AI Assistant</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>Search for a city on the Weather tab first.</p>
+      </ion-content>
+    </ion-tab>
+
+    <!-- Bottom tab bar -->
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="weather">
+        <ion-icon name="partly-sunny-outline"></ion-icon>
+        <ion-label>Weather</ion-label>
+      </ion-tab-button>
+      <ion-tab-button tab="forecast">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+        <ion-label>Forecast</ion-label>
+      </ion-tab-button>
+      <ion-tab-button tab="assistant">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <ion-label>Assistant</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+
+  </ion-tabs>
+</ion-app>
+
+<!-- Our scripts: keys first, then the weather code -->
+<script src="config.js"></script>
+<script src="weather.js"></script>
+</body>
+</html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123e61">

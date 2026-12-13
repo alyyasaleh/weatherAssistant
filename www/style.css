@@ -1,0 +1,32 @@
+/* Theme colours (Ionic CSS variables, like the lecturer's notes §17) */
+:root {
+  --ion-color-primary: #1f6fb2;
+  --ion-color-primary-rgb: 31, 111, 178;
+  --ion-background-color: #f2f6fa;
+  --ion-text-color: #1d2939;
+}
+
+ion-card {
+  border-radius: 16px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  color: #1f6fb2;
+}
+
+.status.error {
+  background: #fdecea;
+  color: #9b2c1f;
+  border-radius: 12px;
+  margin: 12px 0;
+  justify-content: flex-start;
+}
+
+[hidden] {
+  display: none !important;
+}
