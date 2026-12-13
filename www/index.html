@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><!DOCTYPE html>
-<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
   <title>Weather Assistant</title>
 
-  <!-- Ionic (from the lecturer's notes, pinned to version 9) -->
+  <!-- Ionic (lecturer's notes, pinned to version 9) -->
   <script type="module"
     src="https://cdn.jsdelivr.net/npm/@ionic/core@9/dist/ionic/ionic.esm.js"></script>
   <script nomodule
@@ -15,7 +14,7 @@
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/@ionic/core@9/css/ionic.bundle.css">
 
-  <!-- Ionicons (icons used in the tab bar) -->
+  <!-- Ionicons -->
   <script type="module"
     src="https://cdn.jsdelivr.net/npm/ionicons@7/dist/ionicons/ionicons.esm.js"></script>
 
@@ -25,73 +24,211 @@
 <ion-app>
   <ion-tabs>
 
-    <!-- TAB 1: Current weather -->
+    <!-- ================= TAB 1: CURRENT WEATHER ================= -->
     <ion-tab tab="weather">
-      <ion-header>
-        <ion-toolbar color="primary">
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="hero-toolbar">
           <ion-title>Weather</ion-title>
         </ion-toolbar>
       </ion-header>
-      <ion-content class="ion-padding">
+      <ion-content>
 
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>Search a place</ion-card-title>
-          </ion-card-header>
-          <ion-card-content>
-            <ion-input id="cityInput" label="Town or city"
-              label-placement="stacked" placeholder="e.g. Jitra"
-              enterkeyhint="search"></ion-input>
-            <ion-button id="searchBtn" expand="block" class="ion-margin-top">
-              Search
-            </ion-button>
-          </ion-card-content>
-        </ion-card>
-
-        <!-- Loading and error feedback -->
-        <div id="loading" class="status" hidden>
-          <ion-spinner name="crescent"></ion-spinner>
-          <span>Getting the weather...</span>
+        <div class="hero">
+          <p class="hero-eyebrow">Live weather</p>
+          <h1>Where to today?</h1>
+          <p class="hero-sub">
+            Search any town or city for the current weather,
+            a 5-day forecast and AI help.
+          </p>
         </div>
-        <div id="errorBox" class="status error" role="alert" hidden></div>
 
-        <!-- Stage 4 test output: the actual location returned by the API -->
-        <ion-card id="locationCard" hidden>
-          <ion-card-header>
-            <ion-card-subtitle>Location returned by OpenWeatherMap</ion-card-subtitle>
-            <ion-card-title id="locationName"></ion-card-title>
-          </ion-card-header>
-          <ion-card-content id="locationInfo"></ion-card-content>
-        </ion-card>
+        <div class="page">
+          <!-- Search -->
+          <ion-card class="search-card">
+            <ion-card-content>
+              <ion-input id="cityInput" fill="outline" label="Town or city"
+                label-placement="floating" placeholder="e.g. Jitra"
+                enterkeyhint="search"></ion-input>
+              <ion-button id="searchBtn" expand="block" shape="round"
+                class="ion-margin-top">
+                <ion-icon slot="start" name="search-outline"></ion-icon>
+                Search
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+
+          <!-- Loading and error feedback -->
+          <div id="loading" class="status" hidden>
+            <ion-spinner name="crescent"></ion-spinner>
+            <span>Getting the weather...</span>
+          </div>
+          <div id="errorBox" class="status error" role="alert" hidden></div>
+
+          <!-- Stage 4 test output (replaced by the full display in Stage 5) -->
+          <ion-card id="locationCard" hidden>
+            <ion-card-header>
+              <ion-card-subtitle>Location returned by OpenWeatherMap</ion-card-subtitle>
+              <ion-card-title id="locationName"></ion-card-title>
+            </ion-card-header>
+            <ion-card-content id="locationInfo"></ion-card-content>
+          </ion-card>
+
+          <!-- Stage 5: current weather display (filled with live data) -->
+          <section id="currentSection" hidden>
+            <ion-card class="now-card">
+              <ion-card-content>
+                <div class="now-top">
+                  <div>
+                    <p class="eyebrow">Current conditions</p>
+                    <h2 id="cwCity"></h2>
+                    <p id="cwUpdated" class="muted"></p>
+                  </div>
+                  <span id="cwCountry" class="pill"></span>
+                </div>
+                <div class="now-main">
+                  <div id="cwTemp" class="now-temp">--</div>
+                  <img id="cwIcon" alt="" hidden>
+                </div>
+                <p id="cwCondition" class="now-condition"></p>
+                <p id="cwDescription" class="muted"></p>
+              </ion-card-content>
+            </ion-card>
+
+            <div class="section-title"><h2>The details</h2><span>Right now</span></div>
+            <ion-grid class="tiles">
+              <ion-row>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="thermometer-outline"></ion-icon>
+                    <span class="tile-label">Feels like</span>
+                    <strong id="cwFeels" class="tile-value">--</strong></div>
+                </ion-col>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="water-outline"></ion-icon>
+                    <span class="tile-label">Humidity</span>
+                    <strong id="cwHumidity" class="tile-value">--</strong></div>
+                </ion-col>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="flag-outline"></ion-icon>
+                    <span class="tile-label">Wind speed</span>
+                    <strong id="cwWind" class="tile-value">--</strong></div>
+                </ion-col>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="speedometer-outline"></ion-icon>
+                    <span class="tile-label">Pressure</span>
+                    <strong id="cwPressure" class="tile-value">--</strong></div>
+                </ion-col>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="cloud-outline"></ion-icon>
+                    <span class="tile-label">Cloud cover</span>
+                    <strong id="cwClouds" class="tile-value">--</strong></div>
+                </ion-col>
+                <ion-col size="6" size-md="4">
+                  <div class="tile"><ion-icon name="eye-outline"></ion-icon>
+                    <span class="tile-label">Visibility</span>
+                    <strong id="cwVisibility" class="tile-value">--</strong></div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+
+            <ion-card class="sun-card">
+              <ion-card-content>
+                <div class="sun-item"><ion-icon name="sunny-outline"></ion-icon>
+                  <p>Sunrise</p><strong id="cwSunrise">--</strong></div>
+                <div class="sun-item set"><ion-icon name="moon-outline"></ion-icon>
+                  <p>Sunset</p><strong id="cwSunset">--</strong></div>
+                <p class="muted small time-note">Times are local to the searched location.</p>
+              </ion-card-content>
+            </ion-card>
+          </section>
+        </div>
 
       </ion-content>
     </ion-tab>
 
-    <!-- TAB 2: Forecast (built in Stage 6) -->
+    <!-- ================= TAB 2: FORECAST ================= -->
     <ion-tab tab="forecast">
-      <ion-header>
-        <ion-toolbar color="primary">
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="hero-toolbar">
           <ion-title>5-Day Forecast</ion-title>
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
-        <p>Search for a city on the Weather tab first.</p>
+
+        <div id="forecastEmpty" class="empty-state">
+          <ion-icon name="stats-chart-outline"></ion-icon>
+          <h2>No forecast yet</h2>
+          <p>Search for a town or city on the Weather tab to see its 5-day forecast.</p>
+        </div>
+
+        <!-- Stage 6: filled with live forecast data -->
+        <div id="forecastContent" hidden>
+          <div class="chip-row">
+            <ion-chip><ion-icon name="location-outline"></ion-icon>
+              <ion-label id="fcCity"></ion-label></ion-chip>
+          </div>
+
+          <ion-card class="chart-card">
+            <ion-card-header>
+              <ion-card-subtitle>Every 3 hours · 5 days</ion-card-subtitle>
+              <ion-card-title id="chartTitle">Temperature (°C)</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-segment id="chartMeasure" value="temp">
+                <ion-segment-button value="temp"><ion-label>Temp</ion-label></ion-segment-button>
+                <ion-segment-button value="rain"><ion-label>Rain</ion-label></ion-segment-button>
+                <ion-segment-button value="wind"><ion-label>Wind</ion-label></ion-segment-button>
+              </ion-segment>
+              <div class="chart-scroll">
+                <div class="chart-inner"><canvas id="forecastChart"></canvas></div>
+              </div>
+              <p class="muted small">Swipe sideways to see all five days.</p>
+            </ion-card-content>
+          </ion-card>
+
+          <div class="section-title"><h2>Day by day</h2><span>Local dates</span></div>
+          <div id="dailyCards" class="daily-cards"></div>
+        </div>
+
       </ion-content>
     </ion-tab>
 
-    <!-- TAB 3: AI assistant (built in Stage 7) -->
+    <!-- ================= TAB 3: AI ASSISTANT ================= -->
     <ion-tab tab="assistant">
-      <ion-header>
-        <ion-toolbar color="primary">
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="hero-toolbar">
           <ion-title>AI Assistant</ion-title>
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
-        <p>Search for a city on the Weather tab first.</p>
+
+        <div class="chip-row">
+          <ion-chip id="chatCityChip" hidden><ion-icon name="location-outline"></ion-icon>
+            <ion-label id="chatCity"></ion-label></ion-chip>
+        </div>
+
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="msg ai"><p>Hi! I answer using the weather data you searched. Search for a town or city on the Weather tab first, then ask me anything about it.</p></div>
+        </div>
+
+        <div class="suggestions">
+          <ion-chip data-q="What time are sunrise and sunset in this location?"><ion-label>Sunrise &amp; sunset</ion-label></ion-chip>
+          <ion-chip data-q="When will the temperature be highest tomorrow?"><ion-label>Hottest time tomorrow</ion-label></ion-chip>
+          <ion-chip data-q="Which periods in the next five days may be rainy?"><ion-label>Rainy periods</ion-label></ion-chip>
+        </div>
+
       </ion-content>
+      <ion-footer class="chat-footer ion-no-border">
+        <div class="chat-bar">
+          <ion-input id="questionInput" fill="outline"
+            placeholder="Ask about the weather..." enterkeyhint="send"></ion-input>
+          <ion-button id="askBtn" class="send-btn" shape="round" aria-label="Send question">
+            <ion-icon slot="icon-only" name="send"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-footer>
     </ion-tab>
 
-    <!-- Bottom tab bar -->
+    <!-- ================= BOTTOM NAVIGATION ================= -->
     <ion-tab-bar slot="bottom">
       <ion-tab-button tab="weather">
         <ion-icon name="partly-sunny-outline"></ion-icon>
@@ -110,77 +247,8 @@
   </ion-tabs>
 </ion-app>
 
-<!-- Our scripts: keys first, then the weather code -->
+<!-- Keys first, then our code. chart.js (library + file) and ai.js are added in Stages 6 and 7. -->
 <script src="config.js"></script>
 <script src="weather.js"></script>
-</body>
-</html>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123e61">
-  <title>Skyline · 5-Day Weather</title>
-  <!-- Ionic Web Components: no Angular, React or Vue required. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8/css/ionic.bundle.css">
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8/dist/ionic/ionic.esm.js"></script>
-  <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core@8/dist/ionic/ionic.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
-  <script src="script.js" defer></script>
-</head>
-<body>
-<ion-app>
-  <ion-header class="ion-no-border">
-    <ion-toolbar><ion-title>☀ Skyline <span class="brand-note">WEATHER</span></ion-title></ion-toolbar>
-  </ion-header>
-  <ion-content>
-    <main>
-      <header class="intro"><p class="eyebrow">A LITTLE CLARITY FOR YOUR DAY</p>
-        <h1>A clearer view.<br><span>Five days ahead.</span></h1><p>Current weather, daily outlooks and your chance of rain.</p>
-      </header>
-      <ion-card class="search-card"><ion-card-content>
-        <form id="search-form">
-          <ion-input id="city" label="City or location" label-placement="stacked"
-            placeholder="Try Jitra, Kuala Lumpur or Penang" value="Jitra,MY"
-            autocomplete="off" enterkeyhint="search" maxlength="120"></ion-input>
-          <ion-button id="search-button" type="button">Check weather <span aria-hidden="true"> ↗</span></ion-button>
-        </form>
-        <p class="hint">Tip: add a country code for clarity, e.g. Jitra,MY.</p>
-      </ion-card-content></ion-card>
-      <div id="welcome" class="welcome"><strong>Your next five days, in one place.</strong><p>Search a city to check the weather and plan around the rain.</p></div>
-      <div id="loading" role="status" hidden><ion-spinner name="crescent"></ion-spinner> Checking the skies…</div>
-      <div id="error" role="alert" hidden></div>
-      <section id="weather" aria-label="Current weather" hidden>
-        <ion-card class="hero"><ion-card-content>
-          <div class="hero-top"><div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="location"></h2></div><span id="country" class="pill"></span></div>
-          <p id="updated" class="updated"></p>
-          <div class="temperature-row"><p id="temperature" class="temperature"></p><img id="weather-icon" width="120" height="120" alt="" hidden></div>
-          <h3 id="condition"></h3><p id="description"></p>
-          <div class="hero-bottom"><span>Feels like <strong id="feels"></strong></span><span>Min <strong id="minimum"></strong> · Max <strong id="maximum"></strong></span></div>
-        </ion-card-content></ion-card>
-        <div class="section-title"><h2>The details</h2><span>Right now</span></div>
-        <div id="details" class="details-grid"></div>
-        <ion-card class="sun-card"><ion-card-content>
-          <div><span class="sun-symbol" aria-hidden="true">☀ ↑</span><p>Sunrise</p><strong id="sunrise"></strong></div>
-          <div><span class="sun-symbol" aria-hidden="true">☀ ↓</span><p>Sunset</p><strong id="sunset"></strong></div>
-          <p class="time-note">Times are local to the selected location.</p>
-        </ion-card-content></ion-card>
-        <p class="hint">Min/max reflect current observed temperatures in the area, not a daily forecast.</p>
-      </section>
-      <section id="forecast" aria-label="Five-day forecast" hidden>
-        <div class="section-title"><h2 id="forecast-heading">Your 5-day outlook</h2><span>Local dates</span></div>
-        <div id="forecast-days" class="forecast-days"></div>
-        <p id="forecast-note" class="hint"></p>
-        <ion-card class="rain-card"><ion-card-content>
-          <div class="chart-heading"><div><p class="eyebrow">PLAN AROUND THE RAIN</p><h2>Chance of rain</h2></div><span class="rain-badge">%</span></div>
-          <p class="hint">Highest 3-hour precipitation chance for each date. This is not the probability of rain over the whole day.</p>
-          <div id="chart-error" role="status" hidden></div>
-          <div id="chart-container" class="chart-container"><canvas id="rain-chart" role="img" aria-label="Highest forecast precipitation chance by date"></canvas></div>
-          <p class="hint">The percentages also appear on the daily cards. Precipitation can include snow in colder locations.</p>
-        </ion-card-content></ion-card>
-      </section>
-      <footer>Weather data by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeather</a> · Made for your everyday</footer>
-    </main>
-  </ion-content>
-</ion-app>
 </body>
 </html>
